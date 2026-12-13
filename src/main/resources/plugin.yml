@@ -1,0 +1,15 @@
+name: ZathShulkers
+version: '1.0'
+main: me.zath.shulkers.ZathShulkers
+api-version: '1.21'
+softdepend: [ItemEdit]
+
+commands:
+  shulkercooldown:
+    description: Set shulker cooldown
+    usage: "/shulkercooldown <3s|1m|0>"
+    permission: zathshulkers.admin
+
+permissions:
+  zathshulkers.admin:
+    default: op
