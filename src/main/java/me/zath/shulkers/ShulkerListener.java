@@ -77,6 +77,7 @@ public final class ShulkerListener implements Listener {
             return;
         }
         send(player, "&aYou have opened shulkerbox!");
+        playSound(player, Sound.BLOCK_SHULKER_BOX_OPEN);
     }
 
     // ===== الحماية من التكرار (Dupe) =====
@@ -178,6 +179,7 @@ public final class ShulkerListener implements Listener {
         long seconds = plugin.getConfig().getLong("cooldown-seconds");
         cooldowns.put(player.getUniqueId(), System.currentTimeMillis() + seconds * 1000);
         send(player, "&cYou have closed shulkerbox!");
+        playSound(player, Sound.BLOCK_SHULKER_BOX_CLOSE);
     }
 
     // ===== الحفظ =====
@@ -213,6 +215,8 @@ public final class ShulkerListener implements Listener {
                 item.getItemMeta().getPersistentDataContainer().get(key, PersistentDataType.STRING));
     }
 
+    // ===== أدوات مساعدة =====
+
     private static boolean isShulker(ItemStack item) {
         return item != null && Tag.SHULKER_BOXES.isTagged(item.getType());
     }
@@ -226,6 +230,10 @@ public final class ShulkerListener implements Listener {
                 || Tag.DOORS.isTagged(type) || Tag.TRAPDOORS.isTagged(type)
                 || Tag.BUTTONS.isTagged(type) || Tag.FENCE_GATES.isTagged(type)
                 || Tag.BEDS.isTagged(type) || type == Material.LEVER;
+    }
+
+    private static void playSound(Player player, Sound sound) {
+        player.getWorld().playSound(player.getLocation(), sound, SoundCategory.BLOCKS, 1f, 1f);
     }
 
     private static void send(Player player, String message) {
